@@ -52,4 +52,28 @@
     measure(); requestAnimationFrame(frame);
     sl.classList.add('sl-ready');
   });
+  /* Crossfading frames: <figure data-fade data-offset="ms"> with img or .fr children, one shown at a time.
+     Each frame waits until its next picture has loaded, pauses off screen, and stays on the first under reduced motion. */
+  if (reduce) document.querySelectorAll('.mq-track').forEach(t => { t.style.animation = 'none'; });
+  document.querySelectorAll('[data-fade]').forEach(f => {
+    const kids = [...f.children].filter(c => c.tagName !== 'FIGCAPTION'); if (kids.length < 2) return;
+    let k = 0, onScreen = false, timer = 0;
+    const imgsOf = c => c.tagName === 'IMG' ? [c] : [...c.querySelectorAll('img')];
+    const ready = c => imgsOf(c).every(i => i.complete && i.naturalWidth);
+    const warm = c => imgsOf(c).forEach(i => { i.loading = 'eager'; });
+    kids[0].classList.add('on'); f.classList.add('fade-ready');
+    const every = +(f.dataset.every || 3400);
+    const tick = () => {
+      timer = 0; if (!onScreen || reduce) return;
+      const n = (k + 1) % kids.length; warm(kids[(n + 1) % kids.length]);
+      if (ready(kids[n])) { kids[k].classList.remove('on'); kids[n].classList.add('on'); k = n; }
+      else warm(kids[n]);
+      timer = setTimeout(tick, every);
+    };
+    new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen) { warm(kids[0]); warm(kids[1]); if (!timer) timer = setTimeout(tick, every + +(f.dataset.offset || 0)); }
+      else if (timer) { clearTimeout(timer); timer = 0; }
+    }, { rootMargin: '30% 0px' }).observe(f);
+  });
 })();

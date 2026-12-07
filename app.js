@@ -29,16 +29,16 @@
   ];
   // P09
   const TEN = [
-    ['Promo site with a countdown','A page per world that opens the waitlist weeks before tickets.','Presale sign-ups','Paradigm Festival'],
-    ['Interactive venue map','Stages, bars, sponsor points and set times on one map.','Spend per guest','Boomtown, by Amplify'],
-    ['Set-time builder','Guests plan their night and save it to their phone.','Return visits','Paradigm Festival'],
-    ['Motion identity kit','One moving system per world. Every post starts from a template.','Posts per week','Studio Dumbar'],
-    ['Lineup reveal reels','Short loops made for drop day.','Shares on reveal day','Holographik'],
-    ['Recap film in 48 hours','Shot on the night and out before the buzz fades.','Next-date sign-ups','Boiler Room, Cercle'],
-    ['AR on the livestream','A creature over the pier, live on the stream.','Reach beyond the venue','Coachella with Flume'],
-    ['Membership pass','Early access, a lane at the door, a lounge.','Repeat purchase','Insomniac Passport'],
-    ['Screen takeover','LA’s digital screens, one night, made by motion artists.','Earned press','DEMO, Studio Dumbar'],
-    ['Posters as a series','One poster system per world, a new colour for every night.','Shares on announce day','REMOTO for Monuments'],
+    ['Promo site with a countdown','A page per world that opens the waitlist weeks before tickets.','Presale sign-ups'],
+    ['Interactive venue map','Stages, bars, sponsor points and set times on one map.','Spend per guest'],
+    ['Set-time builder','Guests plan their night and save it to their phone.','Return visits'],
+    ['Motion identity kit','One moving system per world. Every post starts from a template.','Posts per week'],
+    ['Lineup reveal reels','Short loops made for drop day.','Shares on reveal day'],
+    ['Recap film in 48 hours','Shot on the night and out before the buzz fades.','Next-date sign-ups'],
+    ['AR on the livestream','A creature over the pier, live on the stream.','Reach beyond the venue'],
+    ['Membership pass','Early access, a lane at the door, a lounge.','Repeat purchase'],
+    ['Screen takeover','LA’s digital screens, one night, made by motion artists.','Earned press'],
+    ['Posters as a series','One poster system per world, a new colour for every night.','Shares on announce day'],
   ];
   // P11
   const M90 = [
@@ -102,8 +102,8 @@
 
   // P09 ten things
   const tw = $('[data-ten]');
-  TEN.forEach(([t, d, mv, seen], i) => {
-    const c = h('div', 'up', `<span class="fnum">${pad(i + 1)}</span><h4>${t}</h4><p class="small">${d}</p><p class="label mv">Moves · ${mv}</p><p class="small seen mute">Seen at · ${seen}</p>`);
+  TEN.forEach(([t, d, mv], i) => {
+    const c = h('div', 'up', `<span class="fnum">${pad(i + 1)}</span><h4>${t}</h4><p class="small">${d}</p><p class="label mv">Moves · ${mv}</p>`);
     c.style.setProperty('--i', i);
     tw.append(c);
   });
@@ -244,20 +244,21 @@
   });
 
   /* ---------- reveal ---------- */
+  let revealOn = false;
+  const reveal = el => {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    $$('[data-scramble]', el).forEach((s, i) => setTimeout(() => scramble(s), 120 + i * 90));
+  };
   const startReveal = () => {
     if (reduce) return;
+    revealOn = true;
+    // any part on screen starts the reveal; leaving the screen resets it so it plays again
     const io = new IntersectionObserver(es => es.forEach(e => {
-      const el = e.target;
-      if (e.isIntersecting && e.intersectionRatio > 0.12) {
-        if (!el.classList.contains('in')) {
-          el.classList.add('in');
-          $$('[data-scramble]', el).forEach((s, i) => setTimeout(() => scramble(s), 120 + i * 90));
-        }
-      } else if (!e.isIntersecting) {
-        el.classList.remove('in');
-      }
-    }), { threshold: [0, 0.12, 0.3] });
+      if (e.isIntersecting) reveal(e.target); else e.target.classList.toggle('in', false);
+    }), { threshold: [0, 0.01], rootMargin: '0px 0px -6% 0px' });
     $$('.rv').forEach(el => io.observe(el));
+    setTimeout(() => dispatchEvent(new Event('scroll')), 0);
   };
 
   /* ---------- preloader (after "Gooey Preloader"): discs melt into one, count to 100 in four beats,
@@ -317,6 +318,8 @@
       $$('a', idx).forEach((a, i) => a.toggleAttribute('aria-current', i === c));
     }
     prog.style.setProperty('--p', (c + 1) / plates.length);
+    // second trigger, independent of the observer: the plate under the reading line is always revealed
+    if (revealOn) $$('.rv', plates[c]).forEach(reveal);
     // the HUD takes the colour of the plate right under it, with no delay
     let under = plates[0]; for (const p of plates) { if (p.getBoundingClientRect().top <= 24) under = p; else break; }
     document.body.classList.toggle('hud-dark', under.classList.contains('dark'));

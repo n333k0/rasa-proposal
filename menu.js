@@ -1,11 +1,11 @@
 /* Corner menu shared by every page: a small pill that expands into the list of links and folds back. */
 (() => {
   // Links that are not ready yet: put the URL here and every "coming soon" slot becomes a live link.
-  const SOON = { tgy: '' }; // The Good Years, new presentation
+  const SOON = { tgy: 'https://n333k0.github.io/the-good-years/presentacion-de-marca.html' }; // The Good Years presentation
   document.querySelectorAll('[data-soon]').forEach(el => {
     const url = SOON[el.dataset.soon]; if (!url) return;
     const a = document.createElement('a'); a.className = el.className.replace('soon', 'link'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = 'New presentation ↗'; if (el.getAttribute('style')) a.setAttribute('style', el.getAttribute('style')); el.replaceWith(a);
+    a.textContent = 'The Good Years presentation ↗'; if (el.getAttribute('style')) a.setAttribute('style', el.getAttribute('style')); el.replaceWith(a);
   });
   const here = location.pathname.split('/').pop() || 'index.html';
   const L = [

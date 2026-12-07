@@ -1,3 +1,6 @@
 /* Public build: Geist (SIL Open Font License), served by Google Fonts. Used until the ABC Normal web licence is confirmed. */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap");
 :root{--font:"Geist"}
+/* Geist sits taller than ABC Normal: give the word masks more room so no glyph is cut. */
+:root .w{padding:.2em .04em .34em;margin:-.2em -.04em -.34em}
+:root #p1 .giant .w{padding-top:.3em;padding-bottom:.4em;margin-top:-.3em;margin-bottom:-.4em}

@@ -688,6 +688,22 @@ html:has(.wpage){scroll-snap-type:none}
 .mq-i img{height:100%;width:auto;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* ---------- Round 5: Tokn1 lead, Good Years plate ---------- */
+.t1-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.78fr);gap:calc(16 * var(--u));margin-top:calc(50 * var(--u))}
+.t1-side{display:flex;flex-direction:column;gap:calc(16 * var(--u));min-width:0}
+.t1-lead figure{position:relative;overflow:hidden;background:var(--card);margin:0}
+.t1-side figure{aspect-ratio:var(--r)}
+.t1-lead video{width:100%;height:100%;object-fit:contain;display:block}
+.t1-big video{background:#0b0d0e}
+.t1-lead figcaption{position:absolute;left:calc(14 * var(--u));bottom:calc(12 * var(--u));font-weight:500;font-size:max(8px, calc(11 * var(--u)));letter-spacing:.07em;text-transform:uppercase;color:var(--grey);mix-blend-mode:difference}
+.tgyp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(40 * var(--u));margin-top:calc(36 * var(--u));align-items:end}
+.tgyp>*{min-width:0}
+.tgyp .teeth{height:min(calc(640 * var(--u)),900px);aspect-ratio:2/3;margin:0;overflow:hidden;background:#d9c2bd}
+.tgyp .teeth img{width:100%;height:100%;object-fit:contain;display:block}
+.tgyp .sl{--h:calc(420 * var(--u))}
+.tgyp .body{margin-top:calc(22 * var(--u));max-width:calc(760 * var(--u))}
+.tgyp .links{display:flex;gap:calc(30 * var(--u));flex-wrap:wrap;margin-top:calc(18 * var(--u))}
+
 @media (prefers-reduced-motion:reduce){
   .jr figure.board{overflow-y:auto}
   html{scroll-behavior:auto}
@@ -916,6 +932,12 @@ html:has(.wpage){scroll-snap-type:none}
   .board-wrap>div{grid-column:1}
   .jr figure.board{aspect-ratio:.62;flex:0 0 70%;margin:0 auto}
   .now-sl{--h:200px}
+  .t1-lead{grid-template-columns:1fr;margin-top:24px;gap:8px}
+  .t1-side{flex-direction:row;gap:8px}.t1-side figure{flex:calc(var(--r)) 1 0}
+  .t1-big{aspect-ratio:16/9}
+  .tgyp{grid-template-columns:1fr;gap:16px;margin-top:20px}
+  .tgyp .teeth{height:auto;width:min(100%,320px)}
+  .tgyp .sl{--h:240px}
   .proof h3{font-size:20px;margin-top:12px}
   .rv.links{flex-direction:column;gap:12px}
   .sysg{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}

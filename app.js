@@ -38,7 +38,7 @@
     ['AR on the livestream','A creature over the pier, live on the stream.','Reach beyond the venue','Coachella with Flume'],
     ['Membership pass','Early access, a lane at the door, a lounge.','Repeat purchase','Insomniac Passport'],
     ['Screen takeover','LA’s digital screens, one night, made by motion artists.','Earned press','DEMO, Studio Dumbar'],
-    ['In-character email','The list hears from the world, in its own voice.','Open rate','Secret Cinema'],
+    ['Posters as a series','One poster system per world, a new colour for every night.','Shares on announce day','REMOTO for Monuments'],
   ];
   // P11
   const M90 = [
@@ -121,7 +121,7 @@
   const AG = [
     ['Brand and kit', 'SSRRRRRRSoooo', 'Alexis'],
     ['Content', 'oSSRSSSSSSSRR', 'Second designer'],
-    ['Email and SMS', 'SRSSRSSSSSSRS', 'Nicolas with your CRM lead'],
+    ['Owned channels', 'SRSSRSSSSSSRS', 'Your team, templates from REMOTO'],
     ['Paid', 'oooSRRSSooooo', 'Paid specialist'],
     ['Creators and press', 'oSRSRSRSSSooo', 'RASA, kit from REMOTO'],
     ['Site and tracking', 'SSRRRRRRRSRRR', 'Nicolas'],
@@ -131,7 +131,7 @@
   const WK = ['8', '7', '6', '5', '4', '3', '2', '1', 'N', '+1', '+2', '+3', '+4'];
   const ag = $('[data-agenda]');
   if (ag) {
-    let g = '<span class="gh" style="grid-column:2 / span 4">Pre-launch · Build the list</span><span class="gh" style="grid-column:6 / span 4">Launch · Sell the night</span><span class="gh" style="grid-column:10 / span 1">Night</span><span class="gh" style="grid-column:11 / span 4">After · Keep the guest</span><span class="gh ow" style="grid-column:15">Owner</span>';
+    let g = '<span class="gh" style="grid-column:2 / span 4">Pre-launch · Tease the world</span><span class="gh" style="grid-column:6 / span 4">Launch · Sell the night</span><span class="gh" style="grid-column:10 / span 1">Night</span><span class="gh" style="grid-column:11 / span 4">After · Keep the guest</span><span class="gh ow" style="grid-column:15">Owner</span>';
     g += '<span></span>' + WK.map(w => `<span class="wk">${w}</span>`).join('') + '<span class="own-sp"></span>';
     AG.forEach(([lane, st, owner], r) => {
       g += `<span class="lane">${lane}</span>` + [...st].map((c, k) => `<i class="cell ${c === 'S' ? 's' : c === 'R' ? 'r' : 'o'}${k === 8 ? ' nt' : ''}" style="--c:${k};--r:${r}"></i>`).join('') + `<span class="own small">${owner}</span>`;
@@ -224,12 +224,15 @@
   /* ---------- label scramble (after "Dual Scramble"): small labels run through violet glyphs, then settle ---------- */
   const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   $$('.label.sec, .split > .side > .label:first-child, .cp .label, #p1 .top .label, #p20 .label').forEach(el => { el.dataset.scramble = el.textContent; });
+  // always lands on the real words: on its last tick, on a timeout, and whenever the tab comes back
+  const settle = el => { clearInterval(el._sc); clearTimeout(el._st); el.textContent = el.dataset.scramble; };
+  addEventListener('visibilitychange', () => $$('[data-scramble]').forEach(settle));
   const scramble = el => {
     const final = el.dataset.scramble; const t0 = performance.now(); const dur = 650 + final.length * 12;
-    clearInterval(el._sc);
+    clearInterval(el._sc); clearTimeout(el._st); el._st = setTimeout(() => settle(el), dur + 120);
     el._sc = setInterval(() => {
       const p = Math.min(1, (performance.now() - t0) / dur); const fixed = Math.floor(p * final.length);
-      if (p >= 1) { clearInterval(el._sc); el.textContent = final; return; }
+      if (p >= 1) { settle(el); return; }
       el.innerHTML = final.slice(0, fixed) + '<span class="sc">' + [...final.slice(fixed)].map(c => c === ' ' ? ' ' : GLYPHS[Math.random() * GLYPHS.length | 0]).join('') + '</span>';
     }, 45);
   };
@@ -311,10 +314,12 @@
     if (c !== current || !cur.dataset.ok) {
       current = c; cur.dataset.ok = 1;
       cur.textContent = `${pad(c + 1)} / ${pad(plates.length)}`;
-      document.body.classList.toggle('hud-dark', plates[c].classList.contains('dark'));
       $$('a', idx).forEach((a, i) => a.toggleAttribute('aria-current', i === c));
     }
     prog.style.setProperty('--p', (c + 1) / plates.length);
+    // the HUD takes the colour of the plate right under it, with no delay
+    let under = plates[0]; for (const p of plates) { if (p.getBoundingClientRect().top <= 24) under = p; else break; }
+    document.body.classList.toggle('hud-dark', under.classList.contains('dark'));
   };
   addEventListener('scroll', update, { passive: true });
   update();

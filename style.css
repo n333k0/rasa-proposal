@@ -704,6 +704,11 @@ html:has(.wpage){scroll-snap-type:none}
 .tgyp .body{margin-top:calc(22 * var(--u));max-width:calc(760 * var(--u))}
 .tgyp .links{display:flex;gap:calc(30 * var(--u));flex-wrap:wrap;margin-top:calc(18 * var(--u))}
 
+/* the corner menu pill never sits on a link row or the closing heading: they start in the text column, right of it,
+   and the page ends with room for the pill below the last links */
+.w-case>.w-links,.w-end>*{margin-left:calc(480 * var(--u))}
+.w-end{padding-bottom:calc(calc(36 * var(--u)) + max(calc(40 * var(--u)),32px) + calc(40 * var(--u)))}
+
 @media (prefers-reduced-motion:reduce){
   .jr figure.board{overflow-y:auto}
   html{scroll-behavior:auto}
@@ -932,6 +937,10 @@ html:has(.wpage){scroll-snap-type:none}
   .board-wrap>div{grid-column:1}
   .jr figure.board{aspect-ratio:.62;flex:0 0 70%;margin:0 auto}
   .now-sl{--h:200px}
+  .w-case>.w-links,.w-end>*{margin-left:0}
+  /* phones: foot rows and closing links start right of the corner pill (left 20px, 52px wide) */
+  .plate .foot,.w-case>.w-links,.w-end .links{padding-left:64px}
+  .w-end{padding-bottom:88px}
   .t1-lead{grid-template-columns:1fr;margin-top:24px;gap:8px}
   .t1-side{flex-direction:row;gap:8px}.t1-side figure{flex:calc(var(--r)) 1 0}
   .t1-big{aspect-ratio:16/9}

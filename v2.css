@@ -1,0 +1,107 @@
+/* RASA × REMOTO proposal, version 2. Loaded after style.css by v2.html only; the first version does not use it.
+   U(n) = n deck pixels. F(min,n) = font size with a pixel floor. Built by build.py */
+
+/* ---------- presenting modes ---------- */
+.plate[hidden]{display:none}
+html.nofees [data-money]{display:none!important}
+html:not(.nofees) [data-nomoney]{display:none!important}
+
+/* ---------- statement plates: small columns on top, one very large line anchored at the bottom ---------- */
+.say .stage,.terr .stage{display:flex;flex-direction:column}
+.say-top{display:grid;grid-template-columns:calc(560 * var(--u)) calc(540 * var(--u)) 1fr;column-gap:calc(60 * var(--u));padding-top:calc(10 * var(--u));border-top:1px solid var(--line);margin-top:calc(-22 * var(--u))}
+.say-top .body{font-size:max(12px, calc(17 * var(--u)));margin-top:calc(14 * var(--u))}
+.say-top .chip{margin-top:calc(14 * var(--u))}
+.say-top .spec a{text-underline-offset:.2em}
+.mega{font-weight:500;font-size:max(32px, calc(124 * var(--u)));line-height:.96;letter-spacing:-.05em;text-wrap:balance}
+.mega .q{color:var(--mute)}
+.say-b{margin-top:auto;padding-bottom:calc(34 * var(--u))}
+#p-say1 .mega{font-size:max(30px, calc(104 * var(--u)));max-width:calc(1700 * var(--u))}
+#p-say2 .mega{max-width:calc(1500 * var(--u))}
+#p-close .mega{font-size:max(28px, calc(96 * var(--u)));max-width:calc(1700 * var(--u))}
+
+/* ---------- creative territories: the line fills the width (sized in JS), four ways it could show up below ---------- */
+.terr-b{margin-top:auto}
+.terr-b .label{margin-bottom:calc(10 * var(--u))}
+.mega.fit{display:inline-block;white-space:nowrap;font-size:max(40px, calc(150 * var(--u)));line-height:.9;padding-right:.06em} /* tight tracking pulls the box in past the last letter; the padding gives it back */
+.terr-x{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(24 * var(--u));margin-top:calc(44 * var(--u));padding-bottom:calc(16 * var(--u))}
+.terr-x>div{border-top:1px solid var(--line);padding-top:calc(14 * var(--u))}
+.terr-x .small{margin-top:calc(8 * var(--u));font-size:max(12px, calc(17 * var(--u)));max-width:calc(370 * var(--u))}
+
+/* ---------- today and the opportunity ---------- */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:calc(16 * var(--u));margin-top:calc(40 * var(--u))}
+.vs .card{min-height:0;padding:calc(28 * var(--u)) calc(30 * var(--u)) calc(18 * var(--u))}
+.vs .card.k{background:var(--ink);color:var(--grey);--fg:var(--grey);--bg:var(--ink);--line:rgba(230,230,230,.3)}
+.vs .card h3{margin-top:calc(130 * var(--u));font-size:max(20px, calc(50 * var(--u)))}
+.vs ul{list-style:none;margin-top:calc(26 * var(--u));border-top:1px solid var(--line)}
+.vs li{display:flex;gap:calc(14 * var(--u));align-items:center;padding:calc(14 * var(--u)) 0;border-bottom:1px solid var(--line);font-size:max(12px, calc(20 * var(--u)));line-height:1.3}
+.vs li:last-child{border-bottom:0}
+.check.o{background:none;box-shadow:inset 0 0 0 1px var(--fg)}
+.vs-note{margin-top:calc(28 * var(--u));max-width:calc(1180 * var(--u))}
+
+/* ---------- five ways to create value ---------- */
+.ws.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(40 * var(--u));margin-top:calc(50 * var(--u))}
+.ws.five .disc{width:calc(170 * var(--u));height:calc(170 * var(--u));font-size:max(32px, calc(84 * var(--u)))}
+.ws.five h3{margin-top:calc(40 * var(--u));font-size:max(16px, calc(32 * var(--u)));min-height:2.1em}
+.ws.five .small{font-size:max(12px, calc(17 * var(--u)))}
+.ws.five .mv{margin-top:calc(26 * var(--u));padding-top:calc(14 * var(--u));border-top:1px solid var(--line)}
+.ws.five .kpi{margin-top:calc(6 * var(--u));font-size:max(11px, calc(15 * var(--u)))}
+
+/* ---------- ten disciplines ---------- */
+.caps{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:calc(60 * var(--u));margin-top:calc(50 * var(--u))}
+.caps>div{display:grid;grid-template-columns:calc(40 * var(--u)) calc(290 * var(--u)) minmax(0,1fr);column-gap:calc(16 * var(--u));align-items:center;padding:calc(25 * var(--u)) 0;border-bottom:1px solid var(--line)}
+.caps>div:nth-child(5n+1){border-top:1px solid var(--line)}
+.caps h4{font-weight:500;font-size:max(14px, calc(28 * var(--u)));letter-spacing:-.025em;line-height:1.1}
+.caps .small{font-size:max(11px, calc(17 * var(--u)))}
+
+/* ---------- seven sessions ---------- */
+.w-sess.s7{grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(12 * var(--u));margin-top:calc(44 * var(--u))}
+.w-sess.s7>div{padding:calc(22 * var(--u)) calc(20 * var(--u)) 0;min-height:calc(540 * var(--u))}
+.w-sess.s7 h3{font-size:max(16px, calc(27 * var(--u)))}
+.w-sess.s7 .out{margin:auto calc(-1 * calc(20 * var(--u))) 0;padding:calc(16 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u))}
+
+/* ---------- operating model ---------- */
+.ideas.ops{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:calc(44 * var(--u))}
+.ops .idea{min-height:calc(262 * var(--u))}
+.ops .idea p{max-width:calc(440 * var(--u))}
+
+/* ---------- corner menu: the two presenting switches ---------- */
+.cmenu li button{display:flex;justify-content:space-between;align-items:baseline;gap:calc(28 * var(--u));width:100%;padding:calc(9 * var(--u)) calc(18 * var(--u));text-align:left;white-space:nowrap;font-size:inherit}
+.cmenu li button:hover{color:var(--violet)}
+.cmenu li button kbd{font:inherit;font-size:.82em;letter-spacing:.07em;opacity:.55}
+.cmenu li.sep{margin-top:calc(6 * var(--u));padding-top:calc(6 * var(--u));border-top:1px solid rgba(230,230,230,.2)}
+.toast{position:fixed;left:50%;bottom:calc(40 * var(--u));z-index:50;translate:-50% 0;transform:translateY(calc(100% + calc(60 * var(--u))));padding:calc(11 * var(--u)) calc(18 * var(--u));border-radius:99px;background:var(--ink);color:var(--grey);font-weight:500;font-size:max(11px, calc(13 * var(--u)));letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 0 1px rgba(230,230,230,.24);transition:transform .5s var(--ease);pointer-events:none}
+.toast.on{transform:none}
+
+@media (max-width:860px){
+  .say .stage,.terr .stage{min-height:100svh}
+  .say-top{grid-template-columns:1fr;row-gap:20px;margin-top:0}
+  .say-b{margin-top:56px;padding-bottom:10px}
+  .mega,#p-say1 .mega,#p-close .mega{font-size:clamp(30px,9.6vw,60px);max-width:none;line-height:1}
+  .terr-b{margin-top:56px}
+  .mega.fit{display:block;white-space:normal;font-size:clamp(40px,15vw,96px);line-height:.95}
+  .terr-x{grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:28px}
+  .terr-x .small{font-size:13px}
+  .vs{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .vs .card{padding:18px 18px 8px}
+  .vs .card h3{margin-top:26px;font-size:24px}
+  .vs li{font-size:14px;padding:10px 0}
+  .vs-note{margin-top:22px}
+  .ws.five{grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:22px}
+  .ws.five .disc{width:64px;height:64px;font-size:30px}
+  .ws.five h3{margin-top:14px;font-size:18px;min-height:0}
+  .ws.five .small{font-size:13px}
+  .ws.five .mv{margin-top:14px;padding-top:10px}
+  .caps{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;margin-top:22px}
+  .caps>div{grid-template-columns:26px minmax(0,1fr);row-gap:4px;padding:12px 0}
+  .caps>div:nth-child(5n+1){border-top:0}
+  .caps>div:first-child{border-top:1px solid var(--line)}
+  .caps h4{font-size:17px}
+  .caps .small{grid-column:2;font-size:13px}
+  .w-sess.s7{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .w-sess.s7>div{min-height:0;padding:18px 18px 0}
+  .w-sess.s7 .out{margin:20px -18px 0;padding:14px 18px 16px}
+  .w-sess.s7 h3{font-size:22px}
+  .ideas.ops{grid-template-columns:1fr 1fr;margin-top:22px}
+  .ops .idea{min-height:170px}
+  .toast{bottom:64px;font-size:12px;padding:9px 14px}
+}

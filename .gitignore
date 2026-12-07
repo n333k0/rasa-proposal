@@ -5,3 +5,4 @@ fonts/
 *.woff2
 *.otf
 *.ttf
+.lock-pass

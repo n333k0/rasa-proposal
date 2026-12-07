@@ -1,0 +1,7 @@
+.DS_Store
+# The ABC Normal font has no web licence: it must never be committed here.
+fonts/
+*.woff
+*.woff2
+*.otf
+*.ttf

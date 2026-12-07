@@ -91,7 +91,10 @@ body.hud-dark .pager button:hover{color:var(--ink)}
 #p1 .months .m.on>b{inset:50%}
 #p1 .months .m.on>span{opacity:1}
 #p1 .h1{margin-top:calc(40 * var(--u));font-size:max(28px, calc(62 * var(--u)));max-width:calc(760 * var(--u))}
-#p1 .giant{margin-top:calc(30 * var(--u));font-weight:500;font-size:max(48px, calc(244 * var(--u)));letter-spacing:-.055em;line-height:.85;white-space:nowrap}
+#p1 .stage{display:flex;flex-direction:column;padding-bottom:calc(80 * var(--u))}
+#p1 .p1-end{margin-top:auto}
+/* the R's side bearing (0.086em in Geist) pulled back so the wordmark starts on the same line as the text above */
+#p1 .giant{margin-left:-.074em;margin-top:calc(30 * var(--u));font-weight:500;font-size:max(48px, calc(244 * var(--u)));letter-spacing:-.055em;line-height:.85;white-space:nowrap}
 
 /* ---------- P02 RASA today ---------- */
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16 * var(--u));margin-top:calc(56 * var(--u))}
@@ -538,6 +541,7 @@ html:has(.wpage){scroll-snap-type:none}
 .g-montero figure{background:#eef0ee}
 .g-blk{grid-template-columns:repeat(4,minmax(0,1fr))}
 .w-sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(16 * var(--u));margin-top:calc(50 * var(--u))}
+.w-sites.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .w-sites a{display:block;text-decoration:none}
 .w-sites figure{overflow:hidden;aspect-ratio:16/10;background:var(--card)}
 .w-sites img{width:100%;height:100%;object-fit:contain;transition:transform .9s var(--ease)}
@@ -752,6 +756,7 @@ html:has(.wpage){scroll-snap-type:none}
   #p1 .months .m>b{inset:34%}
   #p1 .h1{font-size:30px;margin-top:30px}
   #p1 .giant{font-size:clamp(40px,14.5vw,120px);white-space:normal;margin-top:24px}
+  #p1 .stage{padding-bottom:92px}
 
   .cards3{grid-template-columns:1fr;margin-top:24px}
   .card{min-height:0;padding:18px}
@@ -879,7 +884,7 @@ html:has(.wpage){scroll-snap-type:none}
   .w-grid figure.big,.w-grid figure.wide{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
   .w-grid figure.wide{aspect-ratio:8/3}
   .w-grid figure.tall{grid-row:span 2;aspect-ratio:2/3}
-  .w-sites{grid-template-columns:1fr;gap:26px;margin-top:24px}
+  .w-sites,.w-sites.two{grid-template-columns:1fr;gap:26px;margin-top:24px}
   .w-sites h3{font-size:20px}
   .w-sess{grid-template-columns:1fr;gap:10px;margin-top:24px}
   .w-sess>div{min-height:0;padding:18px 18px 0}
@@ -931,6 +936,7 @@ html:has(.wpage){scroll-snap-type:none}
   .proof figure{height:auto;aspect-ratio:var(--r)}
   .jr{flex-wrap:wrap;gap:8px;margin-top:8px}
   .jr figure{flex:1 1 100%}
+  .jr.sq{flex-wrap:nowrap}.jr.sq figure{flex:1 1 0}
   .jr:first-of-type,.w-head+.jr{margin-top:24px}
   .w-xf{width:100%;margin-top:24px}
   .board-wrap{grid-template-columns:1fr;row-gap:16px;margin-top:32px}

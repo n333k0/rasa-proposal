@@ -1020,6 +1020,33 @@ html:has(.wpage){scroll-snap-type:none}
 .fg button:hover,.fg button:focus-visible{background:var(--violet)}
 .fg.on{grid-column:1/-1;aspect-ratio:auto;height:min(82vh,calc(900 * var(--u)))}
 .fg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cs-wide{width:100%}
+.cs-reel{margin-top:calc(70 * var(--u))}
+.cs-sl-track{display:flex;gap:calc(16 * var(--u));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:4px}
+.cs-sl-track::-webkit-scrollbar{display:none}
+.cs-sl-item{flex:0 0 min(86%,calc(1260 * var(--u)),calc((100svh - 190px) * 1.6));margin:0;scroll-snap-align:start;aspect-ratio:16/10;overflow:hidden;background:#141616}
+.cs-sl-item img{display:block;width:100%;height:100%;object-fit:cover}
+.cs-sl-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:calc(28 * var(--u));margin-top:calc(18 * var(--u))}
+.cs-sl-cap{max-width:calc(760 * var(--u));font-size:max(13px, calc(18 * var(--u)));line-height:1.35;letter-spacing:-.01em}
+.cs-sl-n{font-weight:500;font-size:max(10px, calc(13 * var(--u)));letter-spacing:.07em;color:var(--mute);font-variant-numeric:tabular-nums}
+.cs-sl-btns{display:flex;gap:calc(8 * var(--u))}
+.cs-sl-btns button{display:grid;place-items:center;width:calc(52 * var(--u));height:calc(52 * var(--u));border-radius:50%;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.cs-sl-btns button:hover,.cs-sl-btns button:focus-visible{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.cs-sl-btns svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs-flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(14 * var(--u));margin-top:calc(50 * var(--u));list-style:none;padding:0}
+.cs-flow>li{position:relative;display:flex;flex-direction:column;background:var(--card);padding:calc(20 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u))}
+.cs-flow>li:not(:last-child)::after{content:"";position:absolute;top:calc(33 * var(--u));left:100%;width:calc(14 * var(--u));height:1px;background:var(--violet)}
+.cs-flow .n{display:grid;place-items:center;width:calc(28 * var(--u));height:calc(28 * var(--u));border-radius:50%;background:var(--violet);color:var(--ink);font-weight:500;font-size:max(11px, calc(13 * var(--u)))}
+.cs-flow .label{margin-top:calc(30 * var(--u))}
+.cs-flow h3{margin-top:calc(6 * var(--u));font-weight:500;font-size:max(15px, calc(21 * var(--u)));letter-spacing:-.025em;line-height:1.1}
+.cs-flow .small{margin-top:calc(10 * var(--u))}
+.cs-flow ul{display:grid;gap:calc(6 * var(--u));margin-top:auto;padding:calc(22 * var(--u)) 0 0;list-style:none}
+.cs-flow ul li{padding:calc(7 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u));border:1px solid var(--line);border-radius:calc(6 * var(--u));font-size:max(11px, calc(13.5 * var(--u)));line-height:1.25}
+.cs-flow ul b{display:block;margin-bottom:calc(3 * var(--u));font-weight:500;font-size:max(8px, calc(10 * var(--u)));letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:1180px) and (min-width:861px){
+  .cs-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-flow>li:nth-child(3)::after{display:none}
+}
 @media (max-width:860px){
   .cs-spec{margin-top:28px}
   .cs-two,.cs-files,.cs-fg{grid-template-columns:1fr;gap:10px;margin-top:24px}
@@ -1042,4 +1069,18 @@ html:has(.wpage){scroll-snap-type:none}
   .cs-time .small,.ba-h .small{max-width:none}
   .fg.on{height:78vh}
   .fg button{padding:12px 20px;font-size:14px}
+  .cs-reel{margin-top:34px}
+  .cs-sl-track{gap:8px;margin:0 calc(-1 * var(--m));padding:0 var(--m);scroll-padding:0 var(--m)}
+  .cs-sl-item{flex-basis:88%}
+  .cs-sl-bar{grid-template-columns:minmax(0,1fr) auto;row-gap:12px;margin-top:12px}
+  .cs-sl-cap{grid-column:1/-1;font-size:15px}
+  .cs-sl-btns button{width:44px;height:44px}
+  .cs-flow{grid-template-columns:1fr;gap:12px;margin-top:24px}
+  .cs-flow>li{padding:16px 16px 16px}
+  .cs-flow>li:not(:last-child)::after{top:100%;left:29px;width:1px;height:12px}
+  .cs-flow .n{width:26px;height:26px;font-size:12px}
+  .cs-flow .label{margin-top:14px}
+  .cs-flow h3{font-size:19px}
+  .cs-flow ul{grid-template-columns:1fr 1fr;padding-top:14px}
+  .cs-flow ul li{font-size:13px}
 }

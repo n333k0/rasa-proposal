@@ -968,3 +968,78 @@ html:has(.wpage){scroll-snap-type:none}
   #p20 .stage{padding-left:var(--m);justify-content:center}
   #p20 .ty{font-size:24vw}
 }
+
+/* Case study page (tokn1-app.html) */
+.cs-spec{margin-top:calc(44 * var(--u));max-width:calc(900 * var(--u))}
+.cs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(16 * var(--u));margin-top:calc(50 * var(--u))}
+.cs-card{background:var(--card);padding:calc(30 * var(--u)) calc(30 * var(--u)) calc(34 * var(--u))}
+.cs-card.k{background:var(--ink);color:var(--grey)}
+.cs-card ul{margin-top:calc(16 * var(--u));padding-left:1.1em;display:grid;gap:calc(10 * var(--u));font-size:max(13px, calc(19 * var(--u)));line-height:1.35;letter-spacing:-.01em}
+.cs-shot{position:relative;overflow:hidden;margin:calc(16 * var(--u)) 0 0 auto;width:min(100%,calc(980 * var(--u)));aspect-ratio:var(--r);background:var(--card)}
+.cs-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-shot figcaption,.ba-l{position:absolute;left:calc(14 * var(--u));bottom:calc(12 * var(--u));font-weight:500;font-size:max(8px, calc(11 * var(--u)));letter-spacing:.07em;text-transform:uppercase;color:#fff;background:rgba(10,10,10,.6);padding:calc(5 * var(--u)) calc(8 * var(--u))}
+.cs-files{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:calc(16 * var(--u));margin-top:calc(50 * var(--u));align-items:start}
+.cs-cover{overflow:hidden;aspect-ratio:1600/960}
+.cs-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-tbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.cs-tbl>div{padding:calc(18 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) 0;border-bottom:1px solid var(--line)}
+.cs-tbl>div:nth-child(even){padding-left:calc(20 * var(--u));border-left:1px solid var(--line)}
+.cs-tbl h3{font-weight:500;font-size:max(15px, calc(22 * var(--u)));letter-spacing:-.02em}
+.cs-tbl .small{margin-top:calc(8 * var(--u))}
+.cs-tbl .label{margin-top:calc(12 * var(--u))}
+.cs-pages{margin-top:calc(40 * var(--u))}
+.cs-pages ul{display:flex;flex-wrap:wrap;gap:calc(8 * var(--u));margin-top:calc(14 * var(--u));list-style:none;padding:0}
+.cs-pages li{padding:calc(7 * var(--u)) calc(14 * var(--u));border:1px solid var(--line);border-radius:99px;font-size:max(11px, calc(14 * var(--u)))}
+.ba{margin-top:calc(60 * var(--u))}
+.w-head+.ba{margin-top:calc(50 * var(--u))}
+.ba-h{display:grid;grid-template-columns:calc(400 * var(--u)) minmax(0,1fr);column-gap:calc(80 * var(--u));align-items:baseline;margin-bottom:calc(16 * var(--u))}
+.ba-h h3{font-weight:500;font-size:max(17px, calc(28 * var(--u)));letter-spacing:-.025em}
+.ba-h .small{max-width:calc(620 * var(--u))}
+.ba-row{position:relative;margin-top:calc(8 * var(--u))}
+.ba-l{top:calc(12 * var(--u));bottom:auto;z-index:1;pointer-events:none}
+.ba-l.k{background:var(--violet);color:var(--ink)}
+.ba-scroll{overflow-x:auto;overflow-y:hidden;background:#222424;scrollbar-width:thin;scrollbar-color:#666 transparent;outline-offset:2px}
+.ba-scroll a{display:block;cursor:zoom-in}
+.ba-scroll img{display:block;width:calc(1760 * var(--u));max-width:none;height:auto}
+.cs-dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(16 * var(--u));margin-top:calc(50 * var(--u))}
+.cs-dec>div{background:var(--card);padding:calc(24 * var(--u)) calc(24 * var(--u)) calc(28 * var(--u));min-height:calc(250 * var(--u))}
+.cs-dec .fnum{display:block;font-weight:500;font-size:max(11px, calc(14 * var(--u)));color:var(--mute)}
+.cs-dec h3{margin-top:calc(40 * var(--u));font-weight:500;font-size:max(16px, calc(24 * var(--u)));letter-spacing:-.025em}
+.cs-dec .small{margin-top:calc(10 * var(--u))}
+.cs-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:calc(50 * var(--u));list-style:none;padding:0;border-top:1px solid var(--line)}
+.cs-time li{position:relative;padding:calc(26 * var(--u)) calc(20 * var(--u)) 0 0}
+.cs-time li::before{content:"";position:absolute;top:calc(-1 * calc(6 * var(--u)));left:0;width:calc(11 * var(--u));height:calc(11 * var(--u));border-radius:50%;background:var(--violet)}
+.cs-time h3{margin-top:calc(10 * var(--u));font-weight:500;font-size:max(16px, calc(24 * var(--u)));letter-spacing:-.025em}
+.cs-time .small{margin-top:calc(8 * var(--u));max-width:calc(260 * var(--u))}
+.cs-fg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:calc(16 * var(--u));margin-top:calc(50 * var(--u))}
+.fg{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--ink);color:var(--grey);display:grid;place-items:center}
+.fg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.fg-ph{position:absolute;left:calc(26 * var(--u));top:calc(24 * var(--u))}
+.fg-ph .h2{margin-top:calc(8 * var(--u));font-weight:500;font-size:max(24px, calc(48 * var(--u)));letter-spacing:-.035em;line-height:1}
+.fg button{position:relative;padding:calc(14 * var(--u)) calc(26 * var(--u));border-radius:99px;background:var(--grey);color:var(--ink);font:inherit;font-weight:500;font-size:max(13px, calc(17 * var(--u)));cursor:pointer;transition:background-color .2s}
+.fg button:hover,.fg button:focus-visible{background:var(--violet)}
+.fg.on{grid-column:1/-1;aspect-ratio:auto;height:min(82vh,calc(900 * var(--u)))}
+.fg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:860px){
+  .cs-spec{margin-top:28px}
+  .cs-two,.cs-files,.cs-fg{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .cs-card{padding:20px 18px 22px}
+  .cs-card ul{font-size:15px;gap:8px}
+  .cs-tbl{grid-template-columns:1fr}
+  .cs-tbl>div,.cs-tbl>div:nth-child(even){padding:14px 0 16px;border-left:0}
+  .cs-tbl h3{font-size:18px}
+  .ba,.w-head+.ba{margin-top:34px}
+  .ba-h{grid-template-columns:1fr;row-gap:6px}
+  .ba-h h3{font-size:19px}
+  .ba-scroll img{width:1500px}
+  .cs-dec{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+  .cs-dec>div{min-height:0;padding:16px 14px 18px}
+  .cs-dec h3{margin-top:18px;font-size:17px}
+  .cs-time{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);margin-top:24px;padding-left:20px}
+  .cs-time li{padding:0 0 22px}
+  .cs-time li::before{left:-26px;top:4px;width:11px;height:11px}
+  .cs-time h3{font-size:19px;margin-top:6px}
+  .cs-time .small,.ba-h .small{max-width:none}
+  .fg.on{height:78vh}
+  .fg button{padding:12px 20px;font-size:14px}
+}

@@ -459,3 +459,9 @@ html:not(.nofees) [data-nomoney]{display:none!important}
 #p-ask .fronts li{font-size:max(12px, calc(18 * var(--u)));padding:calc(8 * var(--u)) calc(14 * var(--u))}
 #p-ask .fronts ul{flex-wrap:nowrap}
 @media (max-width:860px){.jb{width:auto}#p-ask .fronts li{font-size:14px;padding:6px 12px}#p-ask .fronts ul{flex-wrap:wrap}}
+
+/* Round 8: the whole deck reads as a preview for revision */
+.hud .pv{display:inline-block;margin-left:calc(12 * var(--u));padding:calc(3 * var(--u)) calc(10 * var(--u));border:1px dashed currentColor;border-radius:99px;font-size:.85em;letter-spacing:.02em;opacity:.75}
+@media (max-width:860px){.hud .pv{margin-left:6px;padding:1px 7px;font-size:10px}}
+.opt.rec .label.mute{color:rgba(255,255,255,.55)}
+.steps .card.k .label.mute{color:rgba(255,255,255,.55)}

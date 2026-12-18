@@ -420,7 +420,7 @@ svg .pop{transform-box:fill-box;transform-origin:center}
 /* compounding */
 .comp{display:flex;align-items:flex-end;gap:calc(6 * var(--u));margin-top:calc(70 * var(--u))}
 .comp .cd{display:flex;flex-direction:column}
-.comp .disc{width:calc(var(--dia) * var(--u));height:calc(var(--dia) * var(--u))}
+.comp .disc{width:calc(var(--dia) * var(--u) * .9);height:calc(var(--dia) * var(--u) * .9)}
 .comp .disc.today{background:radial-gradient(circle,var(--bg) 0 24%,var(--fg) 25%)}
 .comp .num{margin-top:calc(16 * var(--u));font-size:max(16px, calc(26 * var(--u)))}
 .comp .label{margin-top:calc(6 * var(--u))}
@@ -863,8 +863,9 @@ html:has(.wpage){scroll-snap-type:none}
   .levers .op{display:none}
   .lev{width:calc((100% - 20px) / 3)}
   .levers .disc{width:100%;height:auto;aspect-ratio:1;font-size:14px}
-  .comp{flex-wrap:wrap;gap:14px 6px;margin-top:26px}
-  .comp .disc{width:calc(var(--dia) * .3px * 1.05);height:calc(var(--dia) * .3px * 1.05)}
+  .comp{flex-wrap:nowrap;justify-content:space-between;gap:4px;margin-top:26px}
+  .comp .disc{width:calc(var(--dia) * .235px);height:calc(var(--dia) * .235px)}
+  .comp .num{font-size:13px}
   .ag{grid-template-columns:84px repeat(13,minmax(0,1fr));row-gap:8px;margin-top:22px}
   .ag .gh,.ag .own,.ag .gh.ow,.ag .own-sp{display:none}
   .ag .wk{font-size:7px;padding:4px 0}

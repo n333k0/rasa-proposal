@@ -465,3 +465,6 @@ html:not(.nofees) [data-nomoney]{display:none!important}
 @media (max-width:860px){.hud .pv{margin-left:6px;padding:1px 7px;font-size:10px}}
 .opt.rec .label.mute{color:rgba(255,255,255,.55)}
 .steps .card.k .label.mute{color:rgba(255,255,255,.55)}
+/* the Good Years tile is square so the charm shows whole */
+.mosaic{grid-template-columns:1fr 1fr calc(676 * var(--u))}
+@media (max-width:860px){.mosaic{grid-template-columns:1fr 1fr}.mosaic .tall,.mosaic .figlink.tall figure{aspect-ratio:1/1}}

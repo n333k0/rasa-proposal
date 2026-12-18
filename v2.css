@@ -411,3 +411,51 @@ html:not(.nofees) [data-nomoney]{display:none!important}
   .site-side{padding:0;margin-top:34px}
   .wip-tag{font-size:10px;padding:6px 12px}
 }
+
+/* ======================================================
+   Round 7 (2026-12-18): the full list, flush mosaic, only the moving 3D, justified bentos.
+   ====================================================== */
+.fronts{grid-template-columns:minmax(0,1fr)}
+.fronts li.more{border-style:dashed;color:var(--mute)}
+
+/* everything we can make */
+#p-list .stage{display:flex;flex-direction:column}
+.all{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(28 * var(--u));margin-top:calc(44 * var(--u));padding-top:calc(18 * var(--u));border-top:1px solid var(--line)}
+.all .label{margin-bottom:calc(14 * var(--u))}
+.all ul{list-style:none}
+.all li{padding:calc(7 * var(--u)) 0;border-bottom:1px solid var(--line);font-size:max(12px, calc(19 * var(--u)));line-height:1.25;letter-spacing:-.01em}
+.all-end{margin-top:auto;padding-bottom:calc(30 * var(--u));font-weight:500;font-size:max(26px, calc(72 * var(--u)));letter-spacing:-.045em;line-height:1}
+
+/* we are already inside your brands: every picture fills its tile, no coloured bars */
+.mosaic figure.fade,.mosaic figure{background:#0a0a0a}
+.mosaic .fade>img{object-fit:cover}
+.mosaic .fade>.fr{padding:0;gap:0}
+.mosaic .fade>.fr img,.mosaic .fade>.fr:has(img:nth-child(3)) img{flex:1 1 0;width:0;max-width:none;height:100%;max-height:none;object-fit:cover}
+
+/* the mark: only the moving model, faded in when it is ready */
+.mv3d{opacity:0;transition:opacity .8s ease}
+.mark.ready .mv3d{opacity:1}
+
+/* bentos as justified rows: each picture keeps its own shape, every row runs edge to edge */
+#p-bento .stage,#p-bento2 .stage,#p-bento3 .stage{display:flex;flex-direction:column}
+.jb{display:flex;flex-direction:column;gap:calc(10 * var(--u));margin:auto 0}
+.jr{display:flex;gap:calc(10 * var(--u))}
+.jr figure{position:relative;flex-basis:0;min-width:0;aspect-ratio:var(--ar);margin:0;overflow:hidden;background:#141414}
+.jr img{display:block;width:100%;height:100%;object-fit:cover}
+.jr figcaption{position:absolute;left:calc(12 * var(--u));bottom:calc(10 * var(--u));font-weight:500;font-size:max(8px, calc(11 * var(--u)));letter-spacing:.07em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+
+@media (max-width:860px){
+  .all{grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:24px}
+  .all li{font-size:14px;padding:6px 0}
+  .all-end{margin-top:34px;font-size:34px;padding-bottom:0}
+  .mosaic .fade>.fr img{height:100%}
+  .jb{display:block;columns:2;column-gap:8px;margin-top:22px}
+  .jr{display:contents}
+  .jr figure{display:block;break-inside:avoid;margin:0 0 8px;width:100%}
+  .jr figcaption{font-size:9px;left:8px;bottom:6px}
+}
+.jb{align-self:center;width:min(100%,var(--jw,100%))}
+#p-bento .jb{--jw:calc(1560 * var(--u))}
+#p-ask .fronts li{font-size:max(12px, calc(18 * var(--u)));padding:calc(8 * var(--u)) calc(14 * var(--u))}
+#p-ask .fronts ul{flex-wrap:nowrap}
+@media (max-width:860px){.jb{width:auto}#p-ask .fronts li{font-size:14px;padding:6px 12px}#p-ask .fronts ul{flex-wrap:wrap}}
